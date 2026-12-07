@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 import pandas as pd
 from aiogram import F, Router
@@ -41,9 +41,7 @@ async def date_statistics(callback: CallbackQuery):
         await callback.answer("Ошибка обработки запроса")
 
 
-async def send_day_statistics(
-    tg_obj: Message | CallbackQuery, target_date: datetime.date
-):
+async def send_day_statistics(tg_obj: Message | CallbackQuery, target_date: date):
     data = await states_statistics(tg_obj.from_user.id, target_date)
 
     answer = data["message"] if "status" in data else msg.format_user_statistics(**data)
@@ -58,7 +56,7 @@ async def send_day_statistics(
     await answer_or_edit(tg_obj, answer, keyboard=keyboard.as_markup())
 
 
-async def states_statistics(user_id: int, target_day: datetime.date) -> dict:
+async def states_statistics(user_id: int, target_day: date) -> dict:
     """
     Calculate statistics for user states on a target day using pandas.
     """

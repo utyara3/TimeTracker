@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from aiogram import F, Router
 from aiogram.types import CallbackQuery, Message
@@ -77,9 +77,7 @@ async def send_month_calendar(
     )
 
 
-async def open_day(
-    callback: CallbackQuery, info: str, target_day: datetime.date
-) -> None:
+async def open_day(callback: CallbackQuery, info: str, target_day: date) -> None:
     if info == "date_history":
         await user_history.send_day_history(callback, target_day)
     elif info == "date_statistics":

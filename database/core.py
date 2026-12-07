@@ -76,11 +76,10 @@ async def is_user_in_database(
     if message is not None:
         tg_id = message.from_user.id
 
-    async with aiosqlite.connect(USERS_DB_PATH) as conn:
-        async with conn.execute(
-            "SELECT 1 FROM users WHERE tg_id = ?", (tg_id,)
-        ) as cursor:
-            return await cursor.fetchone() is not None
+    async with aiosqlite.connect(USERS_DB_PATH) as conn, conn.execute(
+        "SELECT 1 FROM users WHERE tg_id = ?", (tg_id,)
+    ) as cursor:
+        return await cursor.fetchone() is not None
 
 
 async def get_state_id_by_name(state_name: str) -> int | None:

@@ -1,5 +1,5 @@
 import calendar as calendar_lib
-from datetime import datetime, timedelta
+from datetime import date, timedelta
 
 from aiogram.types import InlineKeyboardButton
 from aiogram.utils.keyboard import InlineKeyboardBuilder
@@ -14,7 +14,7 @@ def rate_keyboard(time_session_id: int) -> InlineKeyboardBuilder:
         builder.add(
             InlineKeyboardButton(
                 text=str(num),
-                callback_data=f"rate_time_session:{time_session_id}:{num}"
+                callback_data=f"rate_time_session:{time_session_id}:{num}",
             )
         )
 
@@ -22,9 +22,7 @@ def rate_keyboard(time_session_id: int) -> InlineKeyboardBuilder:
 
 
 def pagination_date_kb(
-    info: str,
-    current_day: datetime.date,
-    show_edit_button: bool = False
+    info: str, current_day: date, show_edit_button: bool = False
 ) -> InlineKeyboardBuilder:
     today = date_module.get_now().date()
 
@@ -35,20 +33,18 @@ def pagination_date_kb(
 
     buttons = [
         InlineKeyboardButton(
-            text=f"← {prev_day.day}",
-            callback_data=f"{info}:{prev_day}"
+            text=f"← {prev_day.day}", callback_data=f"{info}:{prev_day}"
         ),
         InlineKeyboardButton(
             text=f"📅 {current_day.strftime('%d.%m.%Y')}",
-            callback_data=f"calendar:{info}:month:{current_day.strftime('%Y-%m')}"
+            callback_data=f"calendar:{info}:month:{current_day.strftime('%Y-%m')}",
         ),
     ]
 
     if current_day < today:
         buttons.append(
             InlineKeyboardButton(
-                text=f"{next_day.day} →",
-                callback_data=f"{info}:{next_day}"
+                text=f"{next_day.day} →", callback_data=f"{info}:{next_day}"
             )
         )
 
@@ -56,17 +52,13 @@ def pagination_date_kb(
 
     if current_day != today:
         builder.row(
-            InlineKeyboardButton(
-                text="📍 Сегодня",
-                callback_data=f"{info}:{today}"
-            )
+            InlineKeyboardButton(text="📍 Сегодня", callback_data=f"{info}:{today}")
         )
 
     if show_edit_button:
         builder.row(
             InlineKeyboardButton(
-                text="✏️ Редактировать",
-                callback_data=f"{info}:{current_day}:edit"
+                text="✏️ Редактировать", callback_data=f"{info}:{current_day}:edit"
             )
         )
 
@@ -74,10 +66,7 @@ def pagination_date_kb(
 
 
 def calendar_kb(
-    info: str,
-    year: int,
-    month: int,
-    active_days: set[int] | None = None
+    info: str, year: int, month: int, active_days: set[int] | None = None
 ) -> InlineKeyboardBuilder:
     today = date_module.get_now().date()
     active_days = active_days or set()
@@ -90,11 +79,11 @@ def calendar_kb(
     header = [
         InlineKeyboardButton(
             text="◀️",
-            callback_data=f"calendar:{info}:month:{prev_year}-{prev_month:02d}"
+            callback_data=f"calendar:{info}:month:{prev_year}-{prev_month:02d}",
         ),
         InlineKeyboardButton(
             text=f"{date_module.MONTH_NAMES[month - 1]} {year}",
-            callback_data=f"calendar:{info}:noop"
+            callback_data=f"calendar:{info}:noop",
         ),
     ]
 
@@ -102,23 +91,27 @@ def calendar_kb(
         header.append(
             InlineKeyboardButton(
                 text="▶️",
-                callback_data=f"calendar:{info}:month:{next_year}-{next_month:02d}"
+                callback_data=f"calendar:{info}:month:{next_year}-{next_month:02d}",
             )
         )
 
     builder.row(*header)
 
-    builder.row(*[
-        InlineKeyboardButton(text=day_name, callback_data=f"calendar:{info}:noop")
-        for day_name in date_module.WEEKDAY_NAMES
-    ])
+    builder.row(
+        *[
+            InlineKeyboardButton(text=day_name, callback_data=f"calendar:{info}:noop")
+            for day_name in date_module.WEEKDAY_NAMES
+        ]
+    )
 
     for week in calendar_lib.monthcalendar(year, month):
         day_buttons = []
         for day in week:
             if day == 0:
                 day_buttons.append(
-                    InlineKeyboardButton(text=" ", callback_data=f"calendar:{info}:noop")
+                    InlineKeyboardButton(
+                        text=" ", callback_data=f"calendar:{info}:noop"
+                    )
                 )
                 continue
 
@@ -126,7 +119,7 @@ def calendar_kb(
             day_buttons.append(
                 InlineKeyboardButton(
                     text=f"{day}{mark}",
-                    callback_data=f"calendar:{info}:day:{year}-{month:02d}-{day:02d}"
+                    callback_data=f"calendar:{info}:day:{year}-{month:02d}-{day:02d}",
                 )
             )
 
@@ -135,8 +128,7 @@ def calendar_kb(
     if today.month != month or today.year != year:
         builder.row(
             InlineKeyboardButton(
-                text="📍 Сегодня",
-                callback_data=f"calendar:{info}:today"
+                text="📍 Сегодня", callback_data=f"calendar:{info}:today"
             )
         )
 

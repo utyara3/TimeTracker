@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from aiogram import F, Router
 from aiogram.filters import Command
@@ -26,9 +26,7 @@ async def states_history_today(message: Message) -> None:
     await send_day_history(message, today)
 
 
-async def send_day_history(
-    tg_obj: Message | CallbackQuery, target_day: datetime.date
-) -> None:
+async def send_day_history(tg_obj: Message | CallbackQuery, target_day: date) -> None:
     states = await db.get_user_states_by_date(tg_obj=tg_obj, target_date=target_day)
 
     keyboard_builder = inline_kb.pagination_date_kb(
@@ -71,7 +69,7 @@ async def date_history(callback: CallbackQuery):
         await callback.answer("Ошибка обработки запроса")
 
 
-async def choose_state_to_change(callback: CallbackQuery, day: datetime.date) -> None:
+async def choose_state_to_change(callback: CallbackQuery, day: date) -> None:
     states = await db.get_user_states_by_date(tg_obj=callback, target_date=day)
 
     if not states:

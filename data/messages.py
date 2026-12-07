@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date
 
 from utils import date_module
 
@@ -126,7 +126,7 @@ def format_empty_day(day: date) -> str:
     return f"📭 <b>Нет состояний за {day.strftime('%d.%m.%Y')}.</b>"
 
 
-def format_choose_state(day: datetime.date) -> str:
+def format_choose_state(day: date) -> str:
     weekday = date_module.WEEKDAY_NAMES[day.weekday()]
     return f"ℹ️ Выберите состояние за {day.strftime('%d.%m.%Y')} ({weekday}):"
 
