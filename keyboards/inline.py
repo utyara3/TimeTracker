@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from aiogram.types import InlineKeyboardButton
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-from utils import date
+from utils import date_module
 
 
 def rate_keyboard(time_session_id: int) -> InlineKeyboardBuilder:
@@ -26,7 +26,7 @@ def pagination_date_kb(
     current_day: datetime.date,
     show_edit_button: bool = False
 ) -> InlineKeyboardBuilder:
-    today = date.get_now().date()
+    today = date_module.get_now().date()
 
     prev_day = current_day - timedelta(days=1)
     next_day = current_day + timedelta(days=1)
@@ -79,13 +79,13 @@ def calendar_kb(
     month: int,
     active_days: set[int] | None = None
 ) -> InlineKeyboardBuilder:
-    today = date.get_now().date()
+    today = date_module.get_now().date()
     active_days = active_days or set()
 
     builder = InlineKeyboardBuilder()
 
-    prev_year, prev_month = date.shift_month(year, month, -1)
-    next_year, next_month = date.shift_month(year, month, 1)
+    prev_year, prev_month = date_module.shift_month(year, month, -1)
+    next_year, next_month = date_module.shift_month(year, month, 1)
 
     header = [
         InlineKeyboardButton(
@@ -93,7 +93,7 @@ def calendar_kb(
             callback_data=f"calendar:{info}:month:{prev_year}-{prev_month:02d}"
         ),
         InlineKeyboardButton(
-            text=f"{date.MONTH_NAMES[month - 1]} {year}",
+            text=f"{date_module.MONTH_NAMES[month - 1]} {year}",
             callback_data=f"calendar:{info}:noop"
         ),
     ]
@@ -110,7 +110,7 @@ def calendar_kb(
 
     builder.row(*[
         InlineKeyboardButton(text=day_name, callback_data=f"calendar:{info}:noop")
-        for day_name in date.WEEKDAY_NAMES
+        for day_name in date_module.WEEKDAY_NAMES
     ])
 
     for week in calendar_lib.monthcalendar(year, month):
