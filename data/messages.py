@@ -1,5 +1,6 @@
+from datetime import datetime
+
 from utils import date
-from datetime import datetime, timedelta
 
 
 def format_switch_state_message(
@@ -255,9 +256,9 @@ def format_state_info(state_info: dict) -> str:
 
 
 def format_predict_next_state(next_state: list, predict_by: str) -> str:
-    ret_str = f"✨ <b>Предсказываю следующее состояние...</b>\n"
+    ret_str = "✨ <b>Предсказываю следующее состояние...</b>\n"
     ret_str += f"\n⚙️ <b>Паттерн:</b> <i>{predict_by}</i>\n"
-    ret_str += f"\n📍 <b>Распределение вероятностей:</b>"
+    ret_str += "\n📍 <b>Распределение вероятностей:</b>"
     for i in range(len(next_state)):
         ret_str += f"\n-  {DEFAULT_STATES[next_state[i][0]][1]} " \
         f"<code>{next_state[i][0]}</code> (<b><i>{next_state[i][1]}%</i></b>)"

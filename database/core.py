@@ -1,7 +1,7 @@
-import aiosqlite
-from datetime import datetime, timedelta
+from datetime import datetime
 
-from aiogram.types import Message, CallbackQuery
+import aiosqlite
+from aiogram.types import CallbackQuery, Message
 
 from config import USERS_DB_PATH
 from data.messages import DEFAULT_STATES

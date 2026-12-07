@@ -1,22 +1,19 @@
 import re
+from collections import Counter
+from datetime import datetime, timedelta
 
-from aiogram import Router, F
-from aiogram.types import Message, CallbackQuery
+from aiogram import F, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.fsm.context import FSMContext
+from aiogram.types import CallbackQuery, Message
 
-from datetime import datetime, timedelta
-from collections import Counter
-
-from data import messages as msg
-import keyboards.reply as reply_kb
 import keyboards.inline as inline_kb
-
-from utils import date
-from utils import bot_logging as bot_log
-from utils.base_utils import answer_or_edit
-
+import keyboards.reply as reply_kb
+from data import messages as msg
 from database import core as db
+from utils import bot_logging as bot_log
+from utils import date
+from utils.base_utils import answer_or_edit
 
 router = Router()
 logger = bot_log.get_logger(__name__)
@@ -194,8 +191,7 @@ async def change_state_cmd(message: Message, state: FSMContext):
         tag = ' '.join(parted[1:])
 
     selected_state = parted[0]
-    if selected_state.startswith('/'):
-        selected_state = selected_state[1:]
+    selected_state = selected_state.removeprefix('/')
 
     switch: dict = await db.switch_state(message=message, new_state=selected_state, tag=tag)
 

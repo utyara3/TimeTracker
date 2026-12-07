@@ -1,4 +1,5 @@
-from aiogram.types import Message, CallbackQuery
+from aiogram.types import CallbackQuery, Message
+
 from utils import bot_logging as bot_log
 
 logger = bot_log.get_logger(__name__)

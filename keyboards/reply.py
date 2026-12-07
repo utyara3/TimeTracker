@@ -3,6 +3,7 @@ from aiogram.utils.keyboard import ReplyKeyboardBuilder
 
 import data.messages as msg
 
+
 def _base(elements: list, adj: int) -> ReplyKeyboardBuilder:
     builder = ReplyKeyboardBuilder()
 

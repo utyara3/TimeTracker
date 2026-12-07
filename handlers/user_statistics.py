@@ -1,21 +1,17 @@
-import pandas as pd
-
-from aiogram import Router, F
-from aiogram.types import Message, CallbackQuery, InlineKeyboardButton
-from aiogram.filters import Command
-
 from datetime import datetime
 
-from data import messages as msg
+import pandas as pd
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.types import CallbackQuery, InlineKeyboardButton, Message
 
 import keyboards.inline as inline_kb
-
-from utils import date
-from utils import bot_logging as bot_log
-from utils.base_utils import answer_or_edit
-from utils import statistics as ustats
-
+from data import messages as msg
 from database import core as db
+from utils import bot_logging as bot_log
+from utils import date
+from utils import statistics as ustats
+from utils.base_utils import answer_or_edit
 
 router = Router()
 logger = bot_log.get_logger(__name__)

@@ -1,5 +1,5 @@
-from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.types import InlineKeyboardButton
+from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 
 def create_back_keyboard(state_id: int, callback_prefix: str = "choose_state") -> InlineKeyboardBuilder:

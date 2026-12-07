@@ -1,21 +1,18 @@
-from aiogram import Router, F
-from aiogram.types import Message, CallbackQuery, InlineKeyboardButton
-from aiogram.filters import Command
-from aiogram.utils.keyboard import InlineKeyboardBuilder
-from aiogram.fsm.context import FSMContext
-
 from datetime import datetime
 
-from data import messages as msg
+from aiogram import F, Router
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+from aiogram.types import CallbackQuery, InlineKeyboardButton, Message
+from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 import keyboards.inline as inline_kb
-
-from utils import date
+from data import messages as msg
+from database import core as db
 from utils import bot_logging as bot_log
+from utils import date
 from utils.base_utils import answer_or_edit
 from utils.states import ChangeStateTag
-
-from database import core as db
 
 router = Router()
 logger = bot_log.get_logger(__name__)

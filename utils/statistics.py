@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def build_transition_matrix(group):
     group = group.sort_values('start_time')
     group['next_state'] = group['state_name'].shift(-1)

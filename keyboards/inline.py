@@ -1,8 +1,8 @@
 import calendar as calendar_lib
 from datetime import datetime, timedelta
 
-from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.types import InlineKeyboardButton
+from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 from utils import date
 

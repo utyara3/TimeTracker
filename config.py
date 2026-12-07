@@ -1,5 +1,6 @@
 import os
 import sys
+
 from dotenv import load_dotenv
 
 is_test = '-test' in sys.argv or '--test' in sys.argv
